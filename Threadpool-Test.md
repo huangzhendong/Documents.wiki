@@ -1,5 +1,15 @@
-`
-RejectedExecutionHandler rejectedExecutionHandler = (runnable, executor) -> {
+http://www.importnew.com/22705.html
+
+  public static void main (String[] args)
+  {
+        func_1();
+        func_2();
+
+
+    }
+
+    static void func_1() {
+        RejectedExecutionHandler rejectedExecutionHandler = (runnable, executor) -> {
         };
 
         ExecutorService executorService = new ThreadPoolExecutor(1, 1, 0, TimeUnit.SECONDS, new ArrayBlockingQueue<>
@@ -15,9 +25,20 @@ RejectedExecutionHandler rejectedExecutionHandler = (runnable, executor) -> {
             });
         };
         Executors.newSingleThreadScheduledExecutor(new CustomThreadFactory("etcd-ha-1")).scheduleAtFixedRate
-                (runnable, 0, 2,TimeUnit.SECONDS);
+                (runnable, 0, 2, TimeUnit.SECONDS);
+    }
+
+    static void func_2() {
+
+        Executors.newSingleThreadScheduledExecutor(new CustomThreadFactory("etcd-ha-3")).scheduleWithFixedDelay(new Runnable() {
+            @Override
+            public void run() {
+                System.out.print("luke");
+            }
+        }, 2, 2, TimeUnit.SECONDS);
 
     }
+
 
     static class CustomThreadFactory implements ThreadFactory {
         private final AtomicInteger threadNumber = new AtomicInteger(1);
@@ -36,4 +57,5 @@ RejectedExecutionHandler rejectedExecutionHandler = (runnable, executor) -> {
             return t;
         }
     }
-`
+
+}
