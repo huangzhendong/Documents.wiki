@@ -1,11 +1,11 @@
 http://www.importnew.com/22705.html
+
 jvisualvm
+
   public static void main (String[] args)
   {
         func_1();
         func_2();
-
-
     }
 
     static void func_1() {
